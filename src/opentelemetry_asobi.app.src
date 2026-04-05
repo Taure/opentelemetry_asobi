@@ -1,0 +1,10 @@
+{application, opentelemetry_asobi, [
+    {description, "OpenTelemetry instrumentation for Asobi game backend"},
+    {vsn, git},
+    {registered, []},
+    {applications, [kernel, stdlib, telemetry, opentelemetry_api]},
+    {env, []},
+    {modules, []},
+    {licenses, ["Apache-2.0"]},
+    {links, [{"GitHub", "https://github.com/Taure/opentelemetry_asobi"}]}
+]}.
