@@ -238,5 +238,12 @@ span(Name, _Metadata, Opts, Attributes) ->
 -spec to_binary(term()) -> binary().
 to_binary(V) when is_binary(V) -> V;
 to_binary(V) when is_atom(V) -> atom_to_binary(V);
-to_binary(V) when is_list(V) -> list_to_binary(V);
-to_binary(V) -> iolist_to_binary(io_lib:format(~"~p", [V])).
+to_binary(V) ->
+    Format =
+        case io_lib:printable_unicode_list(V) of
+            true -> ~"~ts";
+            false -> ~"~tp"
+        end,
+    case unicode:characters_to_binary(io_lib:format(Format, [V])) of
+        Bin when is_binary(Bin) -> Bin
+    end.
